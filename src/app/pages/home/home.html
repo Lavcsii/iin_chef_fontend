@@ -1,0 +1,51 @@
+<div class="container">
+
+  <header>
+    <h1>Gourmet Moments</h1>
+
+    <input
+      type="text"
+      [(ngModel)]="search"
+      (input)="onSearch()"
+      placeholder="Keresés..."
+    />
+  </header>
+
+  <h2>Séf Bérlés</h2>
+
+  <div class="alert success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="alert error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="chef-list">
+
+    <div class="chef-card" *ngFor="let chef of filteredChefs">
+
+      <img
+        [src]="chef.image || 'https://via.placeholder.com/300x200'"
+        alt=""
+      />
+
+      <div class="content">
+        <h3>{{ chef.name }}</h3>
+
+        <p>{{ chef.cuisine }}</p>
+
+        <div class="bottom">
+          <span>{{ chef.price }} €</span>
+
+          <button (click)="rentChef(chef.id)">
+            Bérlés
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
